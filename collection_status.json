@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-03T02:03:04",
+  "updated_at": "2026-12-04T01:58:09",
   "results": [
     {
       "source": "Morecon",
       "status": "success",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "detail": "6개 수집 및 누적 저장 검증 · 시도 1회"
     },
     {
       "source": "Queen Eyes",
       "status": "success",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "detail": "6개 수집 및 누적 저장 검증 · 시도 1회"
     },
     {
       "source": "Hotel Lovers",
       "status": "success",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "detail": "6개 수집 및 누적 저장 검증 · 시도 1회"
     }
   ]
