@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-09T16:29:14",
+  "updated_at": "2026-12-10T15:19:22",
   "results": [
     {
       "source": "Morecon",
       "status": "failed",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "detail": "CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'app.py']' returned non-zero exit status 1."
     },
     {
       "source": "Queen Eyes",
       "status": "success",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "detail": "6개 수집 및 누적 저장 검증 · 시도 1회"
     },
     {
       "source": "Hotel Lovers",
       "status": "success",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "detail": "6개 수집 및 누적 저장 검증 · 시도 1회"
     }
   ]
