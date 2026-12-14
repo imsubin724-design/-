@@ -6,6 +6,11 @@ on:
     - cron: "7 1 * * *"
     - cron: "7 3,6,9 * * *"
   workflow_dispatch:
+    inputs:
+      send_email:
+        description: Send the daily email
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -36,7 +41,7 @@ jobs:
       - name: Collect rankings and create report
         id: collect
         continue-on-error: true
-        run: python cloud_daily.py
+        run: python cloud_daily.py --reuse-verified
 
       - name: Commit updated ranking data
         id: save
@@ -51,7 +56,7 @@ jobs:
           git push
 
       - name: Create report and send email
-        if: always() && (github.event_name == 'workflow_dispatch' || github.event.schedule == '7 1 * * *')
+        if: always() && ((github.event_name == 'workflow_dispatch' && inputs.send_email) || github.event.schedule == '7 1 * * *')
         # SMTP/login trouble must not prevent the next scheduled collection or
         # turn an otherwise saved ranking update into a failed data run.
         continue-on-error: true

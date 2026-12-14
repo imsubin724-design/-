@@ -105,7 +105,10 @@ with sync_playwright() as p:
     )
 
     page = context.new_page()
-    page.goto(BASE_URL, wait_until="domcontentloaded")
+    response = page.goto(BASE_URL, wait_until="domcontentloaded")
+    if response is not None and response.status >= 400:
+        page.screenshot(path="debug_oneday_area.png", full_page=False)
+        raise RuntimeError(f"Morecon 홈페이지 응답 오류: HTTP {response.status}. 당일 공유 기록 또는 다음 재시도가 필요합니다.")
     page.wait_for_timeout(5000)
 
     # 원데이 랭킹 위치로 이동

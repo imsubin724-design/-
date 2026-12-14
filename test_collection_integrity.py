@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import cloud_daily as daily
+from publish_daily import prepare_updates
 from data_store import save_ranking, today_kst, validate_ranking
 
 
@@ -107,6 +108,33 @@ class CollectionIntegrityTests(unittest.TestCase):
         daily.sync_trend_history()
         with patch.dict(daily.os.environ, {"LENS_PERSISTENCE_STATUS": "failure"}):
             self.assertIn("GitHub 영구 저장 실패", daily.collection_notice())
+
+    def test_verified_shared_snapshot_does_not_need_site_access(self):
+        self.archive()
+        daily.sync_trend_history()
+        with patch.object(daily.subprocess, "run") as run:
+            results = daily.collect(reuse_verified=True)
+        run.assert_not_called()
+        self.assertEqual("success", results[0]["status"])
+
+    def test_pc_upload_repairs_missing_day_and_is_idempotent(self):
+        self.archive()
+        daily.sync_trend_history()
+        records = daily.read_rows(self.root / "trend_history.csv")
+        archive = (self.root / "today.csv").read_text(encoding="utf-8-sig")
+        snapshots = [(self.source, archive, records)]
+        older = dict(records[0], date="2020-01-01", color="Saved historical color")
+        output = io.StringIO()
+        writer = csv.DictWriter(output, fieldnames=daily.HISTORY_FIELDS)
+        writer.writeheader()
+        writer.writerow(older)
+        remote = {"trend_history.csv": output.getvalue()}
+        updates = prepare_updates(snapshots, remote.get, today_kst())
+        remote.update({name: value.lstrip("\ufeff") for name, value in updates.items()})
+        history = list(csv.DictReader(io.StringIO(remote["trend_history.csv"])))
+        self.assertIn(older, history)
+        validate_ranking([row for row in history if row["date"] == today_kst()])
+        self.assertEqual({}, prepare_updates(snapshots, remote.get, today_kst()))
 
 
 if __name__ == "__main__":

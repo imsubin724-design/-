@@ -253,12 +253,12 @@ def restore_yesterday(source: dict[str, str]) -> None:
         shutil.copy2(ROOT / source["today"], ROOT / source["yesterday"])
 
 
-def collect(sources=None) -> list[dict[str, str]]:
+def collect(sources=None, reuse_verified=False) -> list[dict[str, str]]:
     with file_lock(ROOT / ".collection.lock", timeout=1200):
-        return _collect(sources)
+        return _collect(sources, reuse_verified)
 
 
-def _collect(sources=None) -> list[dict[str, str]]:
+def _collect(sources=None, reuse_verified=False) -> list[dict[str, str]]:
     """Collect each shop independently so one failure does not discard the rest."""
     environment = os.environ.copy()
     environment["LENS_HEADLESS"] = "1"
@@ -266,12 +266,19 @@ def _collect(sources=None) -> list[dict[str, str]]:
     for source in SOURCES if sources is None else sources:
         if not source["script"]:
             continue
+        if reuse_verified and source_is_current(source):
+            results.append({"source": source["name"], "status": "success", "date": today_kst(),
+                            "detail": "공유된 당일 TOP 6와 누적 저장 일치 검증"})
+            print(f"공유 기록 검증 성공: {source['name']}", flush=True)
+            continue
         for attempt in range(1, 4):
             try:
                 restore_yesterday(source)
                 subprocess.run(
                     [sys.executable, source["script"]], cwd=ROOT, env=environment,
                     check=True, timeout=300,
+                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+                    stdin=subprocess.DEVNULL, stdout=sys.stdout, stderr=sys.stderr,
                 )
                 date = today_kst()
                 archive = ROOT / source["archive"].replace("*", date)
@@ -498,6 +505,7 @@ def main() -> None:
     parser.add_argument("--backfill-saved-tags", action="store_true")
     parser.add_argument("--source", choices=[source["name"] for source in SOURCES if source["script"]])
     parser.add_argument("--collection-only", action="store_true")
+    parser.add_argument("--reuse-verified", action="store_true")
     args = parser.parse_args()
     if args.recover_history_only:
         sync_trend_history(backfill_saved_tags=args.backfill_saved_tags)
@@ -505,7 +513,7 @@ def main() -> None:
     collection_results: list[dict[str, str]] = []
     if not args.skip_collection:
         selected = [source for source in SOURCES if source["name"] == args.source] if args.source else None
-        collection_results = collect(selected)
+        collection_results = collect(selected, reuse_verified=args.reuse_verified)
     sync_trend_history()
     if not args.collection_only:
         write_report()
