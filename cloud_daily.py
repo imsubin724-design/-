@@ -465,6 +465,25 @@ def write_report() -> None:
 
 
 def send_email() -> None:
+    with file_lock(ROOT / ".email.lock", timeout=1200):
+        _send_email()
+
+
+def _send_email() -> None:
+    date = today_kst()
+    state_path = ROOT / "daily_email_status.json"
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+    previous = state.get(date, {})
+    if previous.get("status") in ("sent", "uncertain"):
+        print(f"{date} 메일 발송 기록 확인: {previous['status']} · 중복 발송 보류")
+        return
+    missing = [source["name"] for source in SOURCES if source["script"] and not source_is_current(source)]
+    if missing or os.environ.get("LENS_PERSISTENCE_STATUS") == "failure":
+        state[date] = {"status": "pending", "missing": missing,
+                       "detail": "당일 수집 및 GitHub 저장 확인 후 발송"}
+        atomic_text(state_path, json.dumps(state, ensure_ascii=False, indent=2))
+        print(f"{date} 리포트 발송 대기 · 당일 기록 미확인: {', '.join(missing)}")
+        return
     user = os.environ.get("NAVER_WORKS_SMTP_USER", "").strip()
     password = os.environ.get("NAVER_WORKS_SMTP_APP_PASSWORD", "").strip()
     recipients = tuple(
@@ -473,8 +492,9 @@ def send_email() -> None:
         if address.strip()
     )
     if not user or not password or not recipients:
-        print("SMTP secrets가 없어 메일 발송은 건너뜁니다.")
-        return
+        state[date] = {"status": "pending", "detail": "메일 발송 환경 설정 확인 필요"}
+        atomic_text(state_path, json.dumps(state, ensure_ascii=False, indent=2))
+        raise RuntimeError("메일 발송 환경 설정이 없어 발송하지 못했습니다")
     report, images = build_report(cid_images=True)
     message = EmailMessage()
     message["From"] = user
@@ -490,10 +510,22 @@ def send_email() -> None:
     for cid, data, mime in images:
         maintype, subtype = mime.split("/", 1)
         html_part.add_related(data, maintype=maintype, subtype=subtype, cid=f"<{cid}>")
-    with smtplib.SMTP("smtp.worksmobile.com", 587, timeout=30) as smtp:
-        smtp.starttls()
-        smtp.login(user, password)
-        smtp.send_message(message)
+    if today_kst() != date:
+        raise RuntimeError("메일 준비 중 날짜가 바뀌었습니다. 다음 실행에서 재검증합니다.")
+    try:
+        with smtplib.SMTP("smtp.worksmobile.com", 587, timeout=30) as smtp:
+            smtp.starttls()
+            smtp.login(user, password)
+            refused = smtp.send_message(message)
+            if refused:
+                raise RuntimeError("일부 수신자가 메일을 받지 못했습니다")
+    except Exception:
+        state[date] = {"status": "uncertain", "detail": "SMTP 발송 결과 확인 필요 · 중복 재발송 보류"}
+        atomic_text(state_path, json.dumps(state, ensure_ascii=False, indent=2))
+        raise
+    state[date] = {"status": "sent", "sent_at": datetime.now().isoformat(timespec="seconds"),
+                   "sources": [source["name"] for source in SOURCES if source["script"]]}
+    atomic_text(state_path, json.dumps(state, ensure_ascii=False, indent=2))
     print(f"메일 발송 완료: {len(recipients)}명")
 
 

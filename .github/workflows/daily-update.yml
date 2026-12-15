@@ -26,6 +26,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -56,7 +58,8 @@ jobs:
           git push
 
       - name: Create report and send email
-        if: always() && ((github.event_name == 'workflow_dispatch' && inputs.send_email) || github.event.schedule == '7 1 * * *')
+        id: mail
+        if: always() && (github.event_name == 'schedule' || inputs.send_email)
         # SMTP/login trouble must not prevent the next scheduled collection or
         # turn an otherwise saved ranking update into a failed data run.
         continue-on-error: true
@@ -67,8 +70,20 @@ jobs:
           REPORT_RECIPIENTS: ${{ secrets.REPORT_RECIPIENTS }}
         run: python cloud_daily.py --skip-collection --send-email
 
+      - name: Save daily email delivery status
+        if: always()
+        run: |
+          test -f daily_email_status.json || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily_email_status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: record daily email delivery status"
+          git pull --rebase origin main
+          git push
+
       - name: Mark job failed when a collector failed
-        if: steps.collect.outcome == 'failure'
+        if: steps.collect.outcome == 'failure' || steps.mail.outcome == 'failure'
         run: exit 1
 
       - name: Upload report and logs when the job fails
@@ -82,5 +97,6 @@ jobs:
             collection_status.json
             ranking_*.csv
             trend_history.csv
+            daily_email_status.json
           if-no-files-found: ignore
           retention-days: 30

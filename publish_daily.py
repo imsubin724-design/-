@@ -3,6 +3,7 @@
 import base64
 import csv
 import io
+import json
 import os
 import subprocess
 import time
@@ -98,6 +99,20 @@ def publish_daily():
         response.raise_for_status()
         return response.json()
 
+    def request_report(remote):
+        if len(snapshots) != sum(bool(source["script"]) for source in daily.SOURCES):
+            return "일부 쇼핑몰 수집 대기"
+        mail = json.loads(remote("daily_email_status.json") or "{}").get(date, {})
+        if mail.get("status") in ("sent", "uncertain"):
+            return f"메일 상태: {mail['status']}"
+        runs = request("GET", "/actions/workflows/daily-update.yml/runs", params={"per_page": 10})
+        if any(run["status"] != "completed" for run in runs["workflow_runs"]):
+            return "진행 중인 자동 실행에서 메일 확인"
+        response = session.post(API + "/actions/workflows/daily-update.yml/dispatches",
+                                json={"ref": "main", "inputs": {"send_email": "true"}}, timeout=45)
+        response.raise_for_status()
+        return "당일 전체 수집 완료 · 리포트 실행 요청"
+
     for attempt in range(3):
         head = request("GET", "/git/ref/heads/main")["object"]["sha"]
         commit = request("GET", "/git/commits/" + head)
@@ -118,7 +133,7 @@ def publish_daily():
 
         updates = prepare_updates(snapshots, remote, date)
         if not updates:
-            return f"{date} GitHub 당일 기록 일치 확인"
+            return f"{date} GitHub 당일 기록 일치 확인 · {request_report(remote)}"
         tree = request("POST", "/git/trees", json={"base_tree": commit["tree"]["sha"], "tree": [
             {"path": name, "mode": "100644", "type": "blob", "content": content}
             for name, content in updates.items()
@@ -133,7 +148,7 @@ def publish_daily():
             time.sleep(1)
             continue
         response.raise_for_status()
-        return f"{date} GitHub 공유 완료 · {len(updates)}개 파일 · {new_commit['sha'][:8]}"
+        return f"{date} GitHub 공유 완료 · {len(updates)}개 파일 · {new_commit['sha'][:8]} · {request_report(remote)}"
     raise RuntimeError("GitHub 동시 업데이트로 공유를 완료하지 못했습니다")
 
 

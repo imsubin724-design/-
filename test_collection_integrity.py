@@ -136,6 +136,33 @@ class CollectionIntegrityTests(unittest.TestCase):
         validate_ranking([row for row in history if row["date"] == today_kst()])
         self.assertEqual({}, prepare_updates(snapshots, remote.get, today_kst()))
 
+    def test_email_waits_when_today_is_missing(self):
+        save_ranking(self.root / "today.csv", self.rows)
+        with patch.object(daily.smtplib, "SMTP") as smtp:
+            daily.send_email()
+        smtp.assert_not_called()
+        import json
+        state = json.loads((self.root / "daily_email_status.json").read_text(encoding="utf-8"))
+        self.assertEqual("pending", state[today_kst()]["status"])
+
+    def test_email_is_sent_once_after_complete_collection(self):
+        self.archive()
+        daily.sync_trend_history()
+        environment = {"NAVER_WORKS_SMTP_USER": "test@example.com", "NAVER_WORKS_SMTP_APP_PASSWORD": "test",
+                       "REPORT_RECIPIENTS": "recipient@example.com", "LENS_PERSISTENCE_STATUS": "success"}
+        with patch.dict(daily.os.environ, environment), patch.object(daily, "build_report", return_value=("<p>Report</p>", [])), patch.object(daily.smtplib, "SMTP") as smtp:
+            smtp.return_value.__enter__.return_value.send_message.return_value = {}
+            daily.send_email()
+            daily.send_email()
+            smtp.assert_called_once()
+
+    def test_email_waits_when_remote_save_failed(self):
+        self.archive()
+        daily.sync_trend_history()
+        with patch.dict(daily.os.environ, {"LENS_PERSISTENCE_STATUS": "failure"}), patch.object(daily.smtplib, "SMTP") as smtp:
+            daily.send_email()
+        smtp.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()
