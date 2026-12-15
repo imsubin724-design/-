@@ -9,10 +9,12 @@
     ]
   },
   "2026-12-16": {
-    "status": "pending",
-    "missing": [
-      "Morecon"
-    ],
-    "detail": "당일 수집 및 GitHub 저장 확인 후 발송"
+    "status": "sent",
+    "sent_at": "2026-12-15T23:27:14",
+    "sources": [
+      "Morecon",
+      "Queen Eyes",
+      "Hotel Lovers"
+    ]
   }
 }
