@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import csv
 import html
 import io
 import json
+import mimetypes
 import os
 import re
 import shutil
@@ -19,6 +21,7 @@ from datetime import datetime
 from email.message import EmailMessage
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 from PIL import Image
 from data_store import atomic_text, file_lock, today_kst, validate_ranking
@@ -72,8 +75,8 @@ SOURCES = (
     },
     {
         "name": "Donki",
-        "today": "donki_2026-08.csv",
-        "yesterday": "donki_2026-07.csv",
+        "today": sorted(ROOT.glob("donki_????-??.csv"))[-1].name if list(ROOT.glob("donki_????-??.csv")) else "donki_2026-08.csv",
+        "yesterday": sorted(ROOT.glob("donki_????-??.csv"))[-2].name if len(list(ROOT.glob("donki_????-??.csv"))) >= 2 else "donki_2026-07.csv",
         "archive": "donki_*.csv",
         "archive_regex": r"donki_\d{4}-\d{2}\.csv",
         "script": "",
@@ -89,6 +92,15 @@ DONKI_EMAIL_MEDIA = {
     "donki://larme-moon-filter": {"image_url": "", "eye_image_url": "", "product_url": ""},
 }
 HISTORY_FIELDS = ["date", "country", "source", "rank", "product", "href", "color", "color_other", "mood", "mood_other", "edge", "edge_other"]
+
+
+def tag_lookup_url(value, host):
+    url = full_url(value, host)
+    parts = urlsplit(url)
+    if parts.hostname == "hotellovers.jp":
+        query = [(key, val) for key, val in parse_qsl(parts.query, keep_blank_values=True) if key != "clid"]
+        return urlunsplit(parts._replace(query=urlencode(query)))
+    return url
 
 
 def sync_trend_history(backfill_saved_tags: bool = False) -> int:
@@ -108,7 +120,7 @@ def _sync_trend_history(backfill_saved_tags: bool = False) -> int:
         if source.get("period") == "월간":
             continue
         tags_path = ROOT / source["tags"]
-        tags = {full_url(r.get("href", ""), source["host"]): r for r in read_rows(tags_path)} if tags_path.exists() else {}
+        tags = {tag_lookup_url(r.get("href", ""), source["host"]): r for r in read_rows(tags_path)} if tags_path.exists() else {}
         for path in sorted(ROOT.glob(source["archive"])):
             if not re.fullmatch(source["archive_regex"], path.name):
                 continue
@@ -128,11 +140,17 @@ def _sync_trend_history(backfill_saved_tags: bool = False) -> int:
                 key = (date, source["name"], href)
                 if key in records:
                     records[key]["rank"] = row["rank"]
+                    if source["name"] == "Hotel Lovers":
+                        tag = tags.get(tag_lookup_url(href, source["host"]), {})
+                        for field in ("color", "mood", "edge"):
+                            if not records[key].get(field, "").strip() and tag.get(field):
+                                records[key][field] = display_tag(tag, field)
+                                records[key][field + "_other"] = tag.get(field + "_other", "")
                     continue
                 record = dict.fromkeys(HISTORY_FIELDS, "")
                 record.update(date=date, country="일본", source=source["name"], rank=row["rank"], product=row.get("product", ""), href=href)
-                if date == today:
-                    tag = tags.get(href, {})
+                if date == today or source["name"] == "Hotel Lovers":
+                    tag = tags.get(tag_lookup_url(href, source["host"]), {})
                     for field in ("color", "mood", "edge"):
                         record[field] = display_tag(tag, field) if tag.get(field) else ""
                         record[field + "_other"] = tag.get(field + "_other", "")
@@ -189,7 +207,11 @@ def analyze_source(source: dict[str, str]) -> tuple[list[dict[str, str]], dict[s
     }
     tag_path = ROOT / source["tags"]
     tag_rows = read_rows(tag_path) if tag_path.exists() else []
-    tags = {full_url(row.get("href", ""), source["host"]): row for row in tag_rows}
+    tags = {tag_lookup_url(row.get("href", ""), source["host"]): row for row in tag_rows}
+    media = dict(DONKI_EMAIL_MEDIA)
+    details = ROOT / "donki_product_details.json"
+    if source["name"] == "Donki" and details.exists():
+        media.update(json.loads(details.read_text(encoding="utf-8")))
     counts = {field: Counter() for field in ("color", "mood", "edge")}
     analyzed = []
     for row in today_rows:
@@ -207,12 +229,12 @@ def analyze_source(source: dict[str, str]) -> tuple[list[dict[str, str]], dict[s
             status, move = "유지", f"{rank}위 유지"
         item.update(href=href, status=status, move=move)
         if source["name"] == "Donki":
-            verified = DONKI_EMAIL_MEDIA.get(href, {})
-            if href in DONKI_EMAIL_MEDIA:
-                for field in ("image_url", "eye_image_url", "product_url"):
-                    item[field] = verified.get(field, "")
+            verified = media.get(href, {})
+            for field in ("image_url", "eye_image_url", "product_url"):
+                if verified.get(field):
+                    item[field] = verified[field]
             item["href"] = verified.get("product_url") or href
-        tag = tags.get(href, {})
+        tag = tags.get(tag_lookup_url(href, source["host"]), {})
         for field in counts:
             item[field] = display_tag(tag, field)
             if item[field] != "미입력":
@@ -352,10 +374,29 @@ def collection_notice() -> str:
     )
 
 
+def report_image_bytes(url):
+    if url.startswith("data:image/"):
+        header, payload = url.split(",", 1)
+        return base64.b64decode(payload), header[5:].split(";")[0]
+    if url.startswith("donki_assets/"):
+        path = (ROOT / url).resolve()
+        if not path.is_relative_to((ROOT / "donki_assets").resolve()):
+            raise ValueError("Invalid image path")
+        return path.read_bytes(), mimetypes.guess_type(path.name)[0] or "image/png"
+    req = Request(url.split("#", 1)[0], headers={"User-Agent": "Mozilla/5.0"})
+    with urlopen(req, timeout=20) as response:
+        return response.read(), response.headers.get_content_type()
+
+
 def build_report(cid_images: bool = False) -> tuple[str, list[tuple[str, bytes, str]]]:
     image_parts: list[tuple[str, bytes, str]] = []
     sections = []
     for source in SOURCES:
+        if source["name"] == "Donki":
+            months = sorted(ROOT.glob("donki_????-??.csv"))
+            if months:
+                source = dict(source, today=months[-1].name,
+                              yesterday=months[-2].name if len(months) > 1 else "")
         analyzed, counts = analyze_source(source)
         if source["script"]:
             archives = sorted(path for path in ROOT.glob(source["archive"])
@@ -370,7 +411,7 @@ def build_report(cid_images: bool = False) -> tuple[str, list[tuple[str, bytes, 
         main_edge = counts["edge"].most_common(1)[0][0] if counts["edge"] else "입력값 없음"
         ranking_label = f"TOP {len(analyzed)}"
         trend_lines = [
-            f'TOP 6에서는 <b>{html.escape(main_color)}</b> 컬러가 가장 눈에 띕니다.',
+            f'{ranking_label}에서는 <b>{html.escape(main_color)}</b> 컬러가 가장 눈에 띕니다.',
             f'디자인은 <b>{html.escape(main_mood)}</b> 무드와 <b>{html.escape(main_edge)}</b> 엣지가 중심 흐름입니다.',
         ]
         if status_counts["상승"]:
@@ -402,16 +443,16 @@ def build_report(cid_images: bool = False) -> tuple[str, list[tuple[str, bytes, 
             for kind, label in (("image_url", "제품 이미지"), ("eye_image_url", "착용 눈 이미지")):
                 url = row.get(kind, "")
                 src = url
-                if cid_images and url:
+                if url and (cid_images or url.startswith("donki_assets/")):
                     try:
-                        req = Request(url.split("#", 1)[0], headers={"User-Agent": "Mozilla/5.0"})
-                        with urlopen(req, timeout=20) as response:
-                            data = response.read()
-                            mime = response.headers.get_content_type()
+                        data, mime = report_image_bytes(url)
                         data, mime = prepare_email_image(url, data, mime)
-                        cid = f"{source['name'].replace(' ', '').lower()}-{row['rank']}-{kind}"
-                        image_parts.append((cid, data, mime))
-                        src = f"cid:{cid}"
+                        if cid_images:
+                            cid = f"{source['name'].replace(' ', '').lower()}-{row['rank']}-{kind}"
+                            image_parts.append((cid, data, mime))
+                            src = f"cid:{cid}"
+                        else:
+                            src = f"data:{mime};base64," + base64.b64encode(data).decode("ascii")
                     except Exception as error:
                         print(f"이미지 다운로드 경고: {url} ({error})", file=sys.stderr)
                 if src:
@@ -544,6 +585,12 @@ def main() -> None:
         return
     collection_results: list[dict[str, str]] = []
     if not args.skip_collection:
+        if not args.source:
+            try:
+                from donki_monthly import sync_monthly
+                print(f"돈키 월간 확인: {sync_monthly()}", flush=True)
+            except Exception as error:
+                print(f"돈키 원본 확인 실패 · 마지막 저장 월 유지: {error}", file=sys.stderr)
         selected = [source for source in SOURCES if source["name"] == args.source] if args.source else None
         collection_results = collect(selected, reuse_verified=args.reuse_verified)
     sync_trend_history()

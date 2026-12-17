@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import time
+from pathlib import Path
 from urllib.parse import quote
 
 import requests
@@ -69,6 +70,46 @@ def prepare_updates(snapshots, remote, date):
     return updates
 
 
+def prepare_monthly_updates(remote):
+    """Share the same monthly rankings, classifications and media as the UI."""
+    updates = {}
+    paths = list(daily.ROOT.glob("donki_????-??.csv"))
+    if not paths:
+        return updates
+    for path in paths:
+        rows = daily.read_rows(path)
+        if sorted(int(row["rank"]) for row in rows) != list(range(1, 29)):
+            raise ValueError(f"Invalid monthly TOP 28: {path.name}")
+    paths += [daily.ROOT / "donki_offline_manual_tags.csv", daily.ROOT / "donki_product_details.json"]
+    assets = set()
+    for path in paths:
+        if not path.exists():
+            continue
+        content = path.read_text(encoding="utf-8-sig")
+        if path.suffix == ".json":
+            for item in json.loads(content).values():
+                for field in ("image_url", "eye_image_url"):
+                    value = item.get(field, "")
+                    if value.startswith("donki_assets/"):
+                        assets.add(value)
+        if path.suffix == ".csv":
+            for row in daily.read_rows(path):
+                for field in ("image_url", "eye_image_url"):
+                    value = row.get(field, "")
+                    if value.startswith("donki_assets/"):
+                        assets.add(value)
+        if remote(path.name) != content:
+            updates[path.name] = ("\ufeff" if path.suffix == ".csv" else "") + content
+    for name in assets:
+        path = (daily.ROOT / name).resolve()
+        if not path.is_relative_to((daily.ROOT / "donki_assets").resolve()):
+            raise ValueError("Invalid monthly image path")
+        content = path.read_bytes()
+        if remote(name) != content:
+            updates[name] = content
+    return updates
+
+
 def publish_daily():
     date = today_kst()
     snapshots = []
@@ -128,16 +169,24 @@ def publish_daily():
                     data = response.json()
                     if not data.get("content"):
                         data = request("GET", "/git/blobs/" + data["sha"])
-                    cache[name] = base64.b64decode(data["content"]).decode("utf-8-sig")
+                    decoded = base64.b64decode(data["content"])
+                    cache[name] = decoded if name.startswith("donki_assets/") else decoded.decode("utf-8-sig")
             return cache[name]
 
         updates = prepare_updates(snapshots, remote, date)
+        updates.update(prepare_monthly_updates(remote))
         if not updates:
             return f"{date} GitHub 당일 기록 일치 확인 · {request_report(remote)}"
-        tree = request("POST", "/git/trees", json={"base_tree": commit["tree"]["sha"], "tree": [
-            {"path": name, "mode": "100644", "type": "blob", "content": content}
-            for name, content in updates.items()
-        ]})
+        entries = []
+        for name, content in updates.items():
+            entry = {"path": name, "mode": "100644", "type": "blob"}
+            if isinstance(content, bytes):
+                blob = request("POST", "/git/blobs", json={"content": base64.b64encode(content).decode("ascii"), "encoding": "base64"})
+                entry["sha"] = blob["sha"]
+            else:
+                entry["content"] = content
+            entries.append(entry)
+        tree = request("POST", "/git/trees", json={"base_tree": commit["tree"]["sha"], "tree": entries})
         new_commit = request("POST", "/git/commits", json={
             "message": f"chore: share verified PC rankings for {date}",
             "tree": tree["sha"], "parents": [head],

@@ -1,0 +1,345 @@
+{
+  "donki://honey-kiss-sugar-beige": {
+    "image_url": "https://repo.hotellovers.jp/wp-content/uploads/2026/06/csb2.jpg",
+    "eye_image_url": "https://repo.hotellovers.jp/wp-content/uploads/2026/06/csb4.jpg",
+    "product_url": "https://repo.hotellovers.jp/p/266643"
+  },
+  "donki://primore-prism-honey": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PRM-1d-10-phy/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PRM-1d-10-phy/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6583",
+    "eye_crop": [
+      5,
+      1110,
+      315,
+      240,
+      660,
+      2958
+    ]
+  },
+  "donki://primore-prism-ice": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PRM-1d-10-pic/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PRM-1d-10-pic/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6584",
+    "eye_crop": [
+      5,
+      1110,
+      315,
+      240,
+      660,
+      2958
+    ]
+  },
+  "donki://secret-candy-latte-beige": {
+    "image_url": "https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-027/t_sc1d_26se_lab_01.webp",
+    "eye_image_url": "https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-027/t_sc1d_25_lab_05.webp",
+    "product_url": "https://www.candymagic.jp/product/so-027/",
+    "eye_crop": [
+      0,
+      0,
+      1000,
+      430,
+      1000,
+      1000
+    ]
+  },
+  "donki://other-goddess": {
+    "image_url": "https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/type/se_other1d/lineup_godless.webp",
+    "eye_image_url": "https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/type/se_other1d/lens_type_wear_godless.webp",
+    "product_url": "https://www.candymagic.jp/product/ot-101/"
+  },
+  "donki://larme-star-filter": {
+    "image_url": "https://queeneyes.itembox.cloud/product/049/000000004996/000000004996-01.jpg?size=m&w=NDAw&t=20251015150551",
+    "eye_image_url": "https://queeneyes.itembox.cloud/product/049/000000004996/000000004996-03.jpg?size=l&w=ODAw&t=20251015150553",
+    "product_url": "https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/MELTY-17"
+  },
+  "donki://ever-color-milk-brownie": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-nmkb/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-nmkb/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5908"
+  },
+  "donki://loveil-honey-trick": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/loveil-10-hntr/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/loveil-10-hntr/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5449"
+  },
+  "donki://olens-rain-mocha": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-rnmc/thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-rnmc/thum_640x360_eye.jpg?v=20260427160341",
+    "product_url": "https://morecon.jp/i/6397"
+  },
+  "donki://loveil-mega-chrome-gray": {
+    "image_url": "https://t-garden.jp/wp-content/uploads/2026/09/loveil2607_banner_1040-585.jpg",
+    "eye_image_url": "https://t-garden.jp/wp-content/uploads/2026/09/loveil2607_banner_1040-585.jpg",
+    "eye_crop": [
+      522,
+      382,
+      217,
+      94,
+      1040,
+      585
+    ],
+    "product_url": "https://t-garden.jp/press-release/new-products/p6296"
+  },
+  "donki://chapun-kirayume-brown": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CPN-1d-10-kybr/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CPN-1d-10-kybr/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5806"
+  },
+  "donki://molak-cherish-brown": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/MLK-1d-10-crbw/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/MLK-1d-10-crbw/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6342"
+  },
+  "donki://chus-me-baby-brown": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CSM-new-1d-10-bbr/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CSM-new-1d-10-bbr/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/4021"
+  },
+  "donki://malun-lunaria-brown": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/MLN-1d-10-lrbw/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/MLN-1d-10-lrbw/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6389"
+  },
+  "donki://chapun-zurumote-beige": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CPN-1d-10-zmbg/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CPN-1d-10-zmbg/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5805"
+  },
+  "donki://secret-candy-no3-brown": {
+    "image_url": "https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-003/t_sc1d_26se_n03_01.webp",
+    "eye_image_url": "https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-003/t_sc1d_25_n03_05.webp",
+    "product_url": "https://www.candymagic.jp/product/so-003/"
+  },
+  "donki://honey-kiss-candy-choco-gray": {
+    "image_url": "https://static.growthpalette.com/img/post/aa6ac558-76a4-49fe-9b68-bde45e454ec0/1573504e7091889af097a8cbf923715e.jpg",
+    "eye_image_url": "https://static.growthpalette.com/hotellovers-app/images/7174dee0-373b-4920-9795-22341ab81fc5.jpg",
+    "product_url": "https://hotellovers.jp/item/14cf89e5-662d-436c-860f-1420125350b6?color=chcdg"
+  },
+  "donki://olens-glowy-tear-brown": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-gtbr/thum_640x640.jpg?v=20260226114931",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-gtbr/thum_640x360_eye.jpg",
+    "product_url": "https://morecon.jp/i/5958"
+  },
+  "donki://flanmy-kinako-roll": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-kir/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-kir/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/3735"
+  },
+  "donki://secret-candy-vanilla-brown": {
+    "image_url": "https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-025/t_sc1d_26se_vb_01.webp",
+    "eye_image_url": "https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-025/t_sc1d_25_vb_05.webp",
+    "product_url": "https://www.candymagic.jp/product/so-025/"
+  },
+  "donki://flanmy-sugar-churros": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-sgc/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-sgc/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6311"
+  },
+  "donki://flanmy-bitter-churros": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-btc/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-btc/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6310"
+  },
+  "donki://flanmy-milk-pudding": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-mkp/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-mkp/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5979"
+  },
+  "donki://flanmy-earl-gray-parfait": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-egp/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-egp/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5980"
+  },
+  "donki://flanmy-butter-fudge": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-jiku-btf/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-jiku-btf/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6613"
+  },
+  "donki://bambi-snow-purple": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-snp/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-snp/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6268"
+  },
+  "donki://bambi-swan-gray": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-new-sgr/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-new-sgr/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5251"
+  },
+  "donki://larme-moon-filter": {
+    "image_url": "https://larme-melty.jp/day/images/main/mf-main.jpg",
+    "eye_image_url": "https://queeneyes.itembox.design/item/itempage/LARMEMELTYSERIES/1day/202612/images/block2_nav3.webp",
+    "product_url": "https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/MELTY-18",
+    "source_url": "https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/"
+  },
+  "donki://ever-color-natural-pearl-beige": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-npbe/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-npbe/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/3821"
+  },
+  "donki://bambi-honey-moon": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-hnm/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-hnm/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5789"
+  },
+  "donki://ever-milk-brownie": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-nmkb/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-nmkb/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5908"
+  },
+  "donki://bambi-sesame-moon": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-ssm/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-ssm/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5791"
+  },
+  "donki://loveil-celestia-gray": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/loveil-10-A01-clgj/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/loveil-10-A01-clgj/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6775"
+  },
+  "donki://loveil-arcadia-gold": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/loveil-10-adgl/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/loveil-10-adgl/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5967"
+  },
+  "donki://bambi-snow-cocoa": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-snc/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-snc/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6269"
+  },
+  "donki://prinkiss-rosy-kiss": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PKS-1d-10-rsks/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PKS-1d-10-rsks/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6283"
+  },
+  "donki://prinkiss-jewel-drop": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PKS-1d-10-jwdp/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PKS-1d-10-jwdp/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6282"
+  },
+  "donki://topards-baby-espresso": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/TPS-1d-10-bep/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/TPS-1d-10-bep/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/5487"
+  },
+  "donki://chapun-mitsumete-brownie": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CPN-1d-10-mmbr/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CPN-1d-10-mmbr/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6103"
+  },
+  "donki://quprie-gris-onyx": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/Quprie-1d-10-grox/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/Quprie-1d-10-grox/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6347"
+  },
+  "donki://wanaf-lasting-pearl": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/WNF-1d-10-ltpl/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/WNF-1d-10-ltpl/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6416"
+  },
+  "donki://source-a211100c9c46381f": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CPN-1d-10-bmbn/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CPN-1d-10-bmbn/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6662"
+  },
+  "donki://source-da4ffad2b88d7338": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/WNF-1d-10-ltor/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/WNF-1d-10-ltor/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6415"
+  },
+  "donki://source-0077b78ac6f3d49f": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-A01-dmt/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-A01-dmt/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6677"
+  },
+  "donki://source-68435d1b4f12dc28": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/MLK-1d-10-rsdp/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/MLK-1d-10-rsdp/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6614"
+  },
+  "donki://source-3a85777ab899583b": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/MLK-1d-10-mkdp/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/MLK-1d-10-mkdp/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6615"
+  },
+  "donki://source-37470d10f407f77a": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-A01-srt/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-A01-srt/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6678"
+  },
+  "donki://olens-rain-black": {
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-rbbk/b_thum_640x360_list.jpg",
+    "source_url": "https://morecon.jp/b/785"
+  },
+  "donki://olens-glowy-tear-gray": {
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-gtgr/b_thum_640x360_list.jpg",
+    "source_url": "https://morecon.jp/b/775"
+  },
+  "donki://olens-glowy-brown": {
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-gbr/b_thum_640x360_list.jpg",
+    "source_url": "https://morecon.jp/b/671"
+  },
+  "donki://larme-beige-filter": {
+    "eye_image_url": "https://queeneyes.itembox.design/item/itempage/LARMEMELTYSERIES/1day/202612/images/block2_nav4.webp",
+    "product_url": "https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/MELTY-20",
+    "source_url": "https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/"
+  },
+  "donki://larme-butter-cocoa": {
+    "eye_image_url": "https://queeneyes.itembox.design/item/itempage/LARMEMELTYSERIES/1day/202612/images/block3_nav6.webp",
+    "product_url": "https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/MELTY-15",
+    "source_url": "https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/"
+  },
+  "donki://larme-marron-donut": {
+    "eye_image_url": "https://queeneyes.itembox.design/item/itempage/LARMEMELTYSERIES/1day/202612/images/block3_nav3.webp",
+    "product_url": "https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/MELTY-09",
+    "source_url": "https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/"
+  },
+  "donki://source-5c72785c2ac4e32e": {
+    "image_url": "https://t-garden.jp/wp-content/uploads/2026/09/260825_FLANMY_banner_1040-585.jpg",
+    "eye_image_url": "donki_assets/icing-eye.jpg",
+    "product_url": "https://t-garden.jp/press-release/new-products/p6305"
+  },
+  "donki://source-906598da7c491ffe": {
+    "image_url": "https://sweet78.itembox.cloud/item/im2/im_main_mocha.jpg",
+    "eye_image_url": "https://changmi-make.com/wp-content/uploads/2026/11/4064560fbd2f8f6ae7723a0a4e77eab8-7.jpg",
+    "product_url": "https://changmi-make.com/repo/39543/",
+    "source_url": "https://store.sweet78.co.jp/c/brand/isshomotecon/immom"
+  },
+  "donki://source-fd8a362acc3f7ef4": {
+    "image_url": "https://static.growthpalette.com/img/post/aa6ac558-76a4-49fe-9b68-bde45e454ec0/1573504e7091889af097a8cbf923715e.jpg",
+    "eye_image_url": "https://static.growthpalette.com/hotellovers-app/images/7174dee0-373b-4920-9795-22341ab81fc5.jpg",
+    "product_url": "https://hotellovers.jp/item/14cf89e5-662d-436c-860f-1420125350b6?color=chcdg"
+  },
+  "donki://chusme-baby-brown": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CSM-new-1d-10-bbr/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CSM-new-1d-10-bbr/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/4021"
+  },
+  "donki://secret-candy-butter-brown": {
+    "eye_image_url": "https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/content/free/tokushu/wear_sc1d_bb_s.webp",
+    "product_url": "https://www.candymagic.jp/content/free/tks_cm_rv_reviewer/",
+    "source_url": "https://www.candymagic.jp/content/free/tks_cm_rv_reviewer/"
+  },
+  "donki://secret-candy-lame-brown": {
+    "eye_image_url": "https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/content/free/oc_repo_tuna_tunakan64/sec04_2.webp",
+    "product_url": "https://www.candymagic.jp/content/free/ocr_tuna_tunakan64/",
+    "source_url": "https://www.candymagic.jp/content/free/ocr_tuna_tunakan64/"
+  },
+  "donki://revia-melty-bear": {
+    "eye_image_url": "https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/content/free/tokushu/wear_rv1d_mb.webp",
+    "product_url": "https://www.candymagic.jp/product/rv-114/",
+    "source_url": "https://www.candymagic.jp/content/free/tks_top10_1day/"
+  },
+  "donki://quprie-rose-camellia": {
+    "image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/Quprie-1d-10-rscl/t_thum_640x640.jpg",
+    "eye_image_url": "https://d28qg0el9tv5wv.cloudfront.net/data/img/items/Quprie-1d-10-rscl/t_thum_640x360_list.jpg",
+    "product_url": "https://morecon.jp/i/6346"
+  },
+  "donki://olens-big-glowy-pink": {
+    "image_url": "donki_assets/bigpink-hair.jpg",
+    "eye_image_url": "donki_assets/bigpink-eye.jpg",
+    "product_url": "https://itsnap.jp/coordinate/9801",
+    "source_url": "https://itsnap.jp/coordinate/9801",
+    "eye_caption": "모델 사진 · 눈 부분 확대"
+  }
+}

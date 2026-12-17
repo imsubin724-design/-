@@ -1,29 +1,29 @@
-rank,product,href,image_url,eye_image_url,product_url,dia,gdia,month
-1,Ever Color 1day Natural パールベージュ,donki://ever-color-natural-pearl-beige,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-npbe/thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-npbe/thum_640x360_eye.jpg?v=20250625121046,https://morecon.jp/i/3821,14.5 mm,13.8 mm,2026-03
-2,Angel Color Bambi 1day スノーココア,donki://bambi-snow-cocoa,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-snc/thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-snc/thum_640x360_eye.jpg?v=20260208132853,https://morecon.jp/i/6269,14.5 mm,13.9 mm,2026-03
-3,LARME MELTY ムーンフィルター,donki://larme-moon-filter,,,,14.5 mm,13.8 mm,2026-03
-4,OLENS Glowy Tear Brown,donki://olens-glowy-tear-brown,,,,14.2 mm,13.1 mm,2026-03
-5,FLANMY ミルクプディング,donki://flanmy-milk-pudding,,,https://morecon.jp/i/5979,14.5 mm,13.7 mm,2026-03
-6,Angel Color Bambi 1day スノーパープル,donki://bambi-snow-purple,,,https://morecon.jp/i/6268,14.5 mm,13.9 mm,2026-03
-7,SECRET CANDY MAGIC バニラブラウン,donki://secret-candy-vanilla-brown,,,,14.5 mm,13.9 mm,2026-03
-8,SECRET CANDY MAGIC No.3 ブラウン,donki://secret-candy-no3-brown,,,,14.5 mm,14.3 mm,2026-03
-9,FLANMY アールグレイパフェ,donki://flanmy-earl-gray-parfait,,,,14.5 mm,13.8 mm,2026-03
-10,SECRET CANDY MAGIC ラテベージュ,donki://secret-candy-latte-beige,,,,14.5 mm,13.9 mm,2026-03
-11,LARME MELTY スターフィルター,donki://larme-star-filter,,,,14.5 mm,13.8 mm,2026-03
-12,OLENS Rain Black,donki://olens-rain-black,,,,14.2 mm,13.0 mm,2026-03
-13,Chu's me BABY BROWN,donki://chusme-baby-brown,,,,14.2 mm,13.5 mm,2026-03
-14,FLANMY きなこロール,donki://flanmy-kinako-roll,,,,14.5 mm,13.7 mm,2026-03
-15,Ever Color 1day Natural ミルクブラウニー,donki://ever-milk-brownie,,,,14.5 mm,13.8 mm,2026-03
-16,Honey Kiss ちゅるんキャンディーチョコグレー,donki://honey-kiss-candy-choco-gray,https://static.growthpalette.com/img/post/aa6ac558-76a4-49fe-9b68-bde45e454ec0/1573504e7091889af097a8cbf923715e_s.jpg,https://static.growthpalette.com/img/post/27ac33e6-44a7-42b4-9c97-7b517980abd6/a9a3f924f78669127dec4cc009aa75e6_l.jpg#home-eye,https://hotellovers.jp/item/14cf89e5-662d-436c-860f-1420125350b6?color=chcdg,15.0 mm,14.6 mm,2026-03
-17,LARME MELTY ベージュフィルター,donki://larme-beige-filter,,,,14.5 mm,13.8 mm,2026-03
-18,LARME MELTY バターココア,donki://larme-butter-cocoa,,,,14.2 mm,13.6 mm,2026-03
-19,Angel Color Bambi 1day スワングレー,donki://bambi-swan-gray,,,,14.4 mm,13.7 mm,2026-03
-20,OLENS Glowy Brown,donki://olens-glowy-brown,,,,14.2 mm,13.1 mm,2026-03
-21,loveil ハニートリック,donki://loveil-honey-trick,,,,14.4 mm,13.6 mm,2026-03
-22,Honey Kiss ちゅるんシュガーベージュ,donki://honey-kiss-sugar-beige,,,,15.0 mm,14.6 mm,2026-03
-23,Chapun ずるモテベージュ,donki://chapun-zurumote-beige,,,https://morecon.jp/i/5805,15.0 mm,14.5 mm,2026-03
-24,prinkiss ロージーキス,donki://prinkiss-rosy-kiss,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PKS-1d-10-rsks/thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PKS-1d-10-rsks/thum_640x360_eye.jpg,https://morecon.jp/i/6283,15.0 mm,14.5 mm,2026-03
-25,OLENS Big Glowy Pink,donki://olens-big-glowy-pink,,,,14.2 mm,13.6 mm,2026-03
-26,SECRET CANDY MAGIC バターブラウン,donki://secret-candy-butter-brown,,,,14.5 mm,13.9 mm,2026-03
-27,OLENS Glowy Tear Gray,donki://olens-glowy-tear-gray,,,,14.2 mm,13.1 mm,2026-03
-28,FLANMY バターファッジ,donki://flanmy-butter-fudge,,,,14.5 mm,13.8 mm,2026-03
+﻿rank,product,href,image_url,eye_image_url,product_url,dia,gdia,month
+1,Ever Color 1day Natural パールベージュ,donki://ever-color-natural-pearl-beige,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-npbe/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-npbe/t_thum_640x360_list.jpg,https://morecon.jp/i/3821,14.5 mm,13.8 mm,2026-03
+2,Angel Color Bambi 1day スノーココア,donki://bambi-snow-cocoa,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-snc/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-snc/t_thum_640x360_list.jpg,https://morecon.jp/i/6269,14.5 mm,13.9 mm,2026-03
+3,LARME MELTY ムーンフィルター,donki://larme-moon-filter,https://larme-melty.jp/day/images/main/mf-main.jpg,https://queeneyes.itembox.design/item/itempage/LARMEMELTYSERIES/1day/202612/images/block2_nav3.webp,https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/MELTY-18,14.5 mm,13.8 mm,2026-03
+4,OLENS Glowy Tear Brown,donki://olens-glowy-tear-brown,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-gtbr/thum_640x640.jpg?v=20260226114931,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-gtbr/thum_640x360_eye.jpg,https://morecon.jp/i/5958,14.2 mm,13.1 mm,2026-03
+5,FLANMY ミルクプディング,donki://flanmy-milk-pudding,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-mkp/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-mkp/t_thum_640x360_list.jpg,https://morecon.jp/i/5979,14.5 mm,13.7 mm,2026-03
+6,Angel Color Bambi 1day スノーパープル,donki://bambi-snow-purple,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-snp/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-snp/t_thum_640x360_list.jpg,https://morecon.jp/i/6268,14.5 mm,13.9 mm,2026-03
+7,SECRET CANDY MAGIC バニラブラウン,donki://secret-candy-vanilla-brown,https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-025/t_sc1d_26se_vb_01.webp,https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-025/t_sc1d_25_vb_05.webp,https://www.candymagic.jp/product/so-025/,14.5 mm,13.9 mm,2026-03
+8,SECRET CANDY MAGIC No.3 ブラウン,donki://secret-candy-no3-brown,https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-003/t_sc1d_26se_n03_01.webp,https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-003/t_sc1d_25_n03_05.webp,https://www.candymagic.jp/product/so-003/,14.5 mm,14.3 mm,2026-03
+9,FLANMY アールグレイパフェ,donki://flanmy-earl-gray-parfait,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-egp/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-egp/t_thum_640x360_list.jpg,https://morecon.jp/i/5980,14.5 mm,13.8 mm,2026-03
+10,SECRET CANDY MAGIC ラテベージュ,donki://secret-candy-latte-beige,https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-027/t_sc1d_26se_lab_01.webp,https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/thm/secretcandymagic_1day_2g/so-027/t_sc1d_25_lab_05.webp,https://www.candymagic.jp/product/so-027/,14.5 mm,13.9 mm,2026-03
+11,LARME MELTY スターフィルター,donki://larme-star-filter,https://queeneyes.itembox.cloud/product/049/000000004996/000000004996-01.jpg?size=m&w=NDAw&t=20251015150551,https://queeneyes.itembox.cloud/product/049/000000004996/000000004996-03.jpg?size=l&w=ODAw&t=20251015150553,https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/MELTY-17,14.5 mm,13.8 mm,2026-03
+12,OLENS Rain Black,donki://olens-rain-black,,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-rbbk/b_thum_640x360_list.jpg,,14.2 mm,13.0 mm,2026-03
+13,Chu's me BABY BROWN,donki://chusme-baby-brown,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CSM-new-1d-10-bbr/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CSM-new-1d-10-bbr/t_thum_640x360_list.jpg,https://morecon.jp/i/4021,14.2 mm,13.5 mm,2026-03
+14,FLANMY きなこロール,donki://flanmy-kinako-roll,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-kir/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-kir/t_thum_640x360_list.jpg,https://morecon.jp/i/3735,14.5 mm,13.7 mm,2026-03
+15,Ever Color 1day Natural ミルクブラウニー,donki://ever-milk-brownie,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-nmkb/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/EC1-d-nmkb/t_thum_640x360_list.jpg,https://morecon.jp/i/5908,14.5 mm,13.8 mm,2026-03
+16,Honey Kiss ちゅるんキャンディーチョコグレー,donki://honey-kiss-candy-choco-gray,https://static.growthpalette.com/img/post/aa6ac558-76a4-49fe-9b68-bde45e454ec0/1573504e7091889af097a8cbf923715e.jpg,https://static.growthpalette.com/hotellovers-app/images/7174dee0-373b-4920-9795-22341ab81fc5.jpg,https://hotellovers.jp/item/14cf89e5-662d-436c-860f-1420125350b6?color=chcdg,15.0 mm,14.6 mm,2026-03
+17,LARME MELTY ベージュフィルター,donki://larme-beige-filter,,https://queeneyes.itembox.design/item/itempage/LARMEMELTYSERIES/1day/202612/images/block2_nav4.webp,https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/MELTY-20,14.5 mm,13.8 mm,2026-03
+18,LARME MELTY バターココア,donki://larme-butter-cocoa,,https://queeneyes.itembox.design/item/itempage/LARMEMELTYSERIES/1day/202612/images/block3_nav6.webp,https://www.queen-eyes.com/c/LARME/LARMEMELTYSERIES/MELTY-15,14.2 mm,13.6 mm,2026-03
+19,Angel Color Bambi 1day スワングレー,donki://bambi-swan-gray,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-new-sgr/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/AC-new1d-10-new-sgr/t_thum_640x360_list.jpg,https://morecon.jp/i/5251,14.4 mm,13.7 mm,2026-03
+20,OLENS Glowy Brown,donki://olens-glowy-brown,,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-gbr/b_thum_640x360_list.jpg,,14.2 mm,13.1 mm,2026-03
+21,loveil ハニートリック,donki://loveil-honey-trick,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/loveil-10-hntr/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/loveil-10-hntr/t_thum_640x360_list.jpg,https://morecon.jp/i/5449,14.4 mm,13.6 mm,2026-03
+22,Honey Kiss ちゅるんシュガーベージュ,donki://honey-kiss-sugar-beige,https://repo.hotellovers.jp/wp-content/uploads/2026/06/csb2.jpg,https://repo.hotellovers.jp/wp-content/uploads/2026/06/csb4.jpg,https://repo.hotellovers.jp/p/266643,15.0 mm,14.6 mm,2026-03
+23,Chapun ずるモテベージュ,donki://chapun-zurumote-beige,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CPN-1d-10-zmbg/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/CPN-1d-10-zmbg/t_thum_640x360_list.jpg,https://morecon.jp/i/5805,15.0 mm,14.5 mm,2026-03
+24,prinkiss ロージーキス,donki://prinkiss-rosy-kiss,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PKS-1d-10-rsks/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/PKS-1d-10-rsks/t_thum_640x360_list.jpg,https://morecon.jp/i/6283,15.0 mm,14.5 mm,2026-03
+25,OLENS Big Glowy Pink,donki://olens-big-glowy-pink,donki_assets/bigpink-hair.jpg,donki_assets/bigpink-eye.jpg,https://itsnap.jp/coordinate/9801,14.2 mm,13.6 mm,2026-03
+26,SECRET CANDY MAGIC バターブラウン,donki://secret-candy-butter-brown,,https://fatp275ehc.user-space.cdn.idcfcloud.net/images/pc/content/free/tokushu/wear_sc1d_bb_s.webp,https://www.candymagic.jp/content/free/tks_cm_rv_reviewer/,14.5 mm,13.9 mm,2026-03
+27,OLENS Glowy Tear Gray,donki://olens-glowy-tear-gray,,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/OLNS-1d-10-gtgr/b_thum_640x360_list.jpg,,14.2 mm,13.1 mm,2026-03
+28,FLANMY バターファッジ,donki://flanmy-butter-fudge,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-jiku-btf/t_thum_640x640.jpg,https://d28qg0el9tv5wv.cloudfront.net/data/img/items/FLM-10-jiku-btf/t_thum_640x360_list.jpg,https://morecon.jp/i/6613,14.5 mm,13.8 mm,2026-03
