@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T06:04:55",
+  "updated_at": "2026-12-19T09:03:59",
   "results": [
     {
       "source": "Morecon",
@@ -11,13 +11,13 @@
       "source": "Queen Eyes",
       "status": "success",
       "date": "2026-12-19",
-      "detail": "6개 수집 및 누적 저장 검증 · 시도 1회"
+      "detail": "공유된 당일 TOP 6와 누적 저장 일치 검증"
     },
     {
       "source": "Hotel Lovers",
       "status": "success",
       "date": "2026-12-19",
-      "detail": "6개 수집 및 누적 저장 검증 · 시도 1회"
+      "detail": "공유된 당일 TOP 6와 누적 저장 일치 검증"
     }
   ]
 }
