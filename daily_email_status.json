@@ -48,5 +48,9 @@
       "Morecon"
     ],
     "detail": "당일 수집 및 GitHub 저장 확인 후 발송"
+  },
+  "2026-12-21": {
+    "status": "uncertain",
+    "detail": "SMTP 발송 결과 확인 필요 · 중복 재발송 보류"
   }
 }
