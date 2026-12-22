@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-21T10:24:31",
+  "updated_at": "2026-12-22T00:03:20",
   "results": [
     {
       "source": "Morecon",
       "status": "success",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "detail": "공유된 당일 TOP 6와 누적 저장 일치 검증"
     },
     {
       "source": "Queen Eyes",
       "status": "success",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "detail": "공유된 당일 TOP 6와 누적 저장 일치 검증"
     },
     {
       "source": "Hotel Lovers",
       "status": "success",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "detail": "공유된 당일 TOP 6와 누적 저장 일치 검증"
     }
   ]
