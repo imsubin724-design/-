@@ -553,15 +553,27 @@ def _send_email() -> None:
         html_part.add_related(data, maintype=maintype, subtype=subtype, cid=f"<{cid}>")
     if today_kst() != date:
         raise RuntimeError("메일 준비 중 날짜가 바뀌었습니다. 다음 실행에서 재검증합니다.")
+    stage = "connect"
     try:
         with smtplib.SMTP("smtp.worksmobile.com", 587, timeout=30) as smtp:
             smtp.starttls()
+            stage = "login"
             smtp.login(user, password)
+            stage = "send"
             refused = smtp.send_message(message)
+            stage = "accepted"
             if refused:
                 raise RuntimeError("일부 수신자가 메일을 받지 못했습니다")
-    except Exception:
-        state[date] = {"status": "uncertain", "detail": "SMTP 발송 결과 확인 필요 · 중복 재발송 보류"}
+    except Exception as error:
+        # A connection/login failure cannot have delivered any message.
+        # DATA rejection explicitly confirms the server did not accept it.
+        rejected = isinstance(error, (smtplib.SMTPAuthenticationError, smtplib.SMTPSenderRefused,
+                                     smtplib.SMTPRecipientsRefused, smtplib.SMTPDataError))
+        retryable = stage in ("connect", "login") or rejected
+        state[date] = {"status": "pending" if retryable else "uncertain", "stage": stage,
+                       "error_type": type(error).__name__,
+                       "smtp_code": getattr(error, "smtp_code", None),
+                       "detail": "발송 전 실패 · 다음 자동 실행에서 재시도" if retryable else "SMTP 접수 여부 확인 필요 · 중복 재발송 보류"}
         atomic_text(state_path, json.dumps(state, ensure_ascii=False, indent=2))
         raise
     state[date] = {"status": "sent", "sent_at": datetime.now().isoformat(timespec="seconds"),

@@ -163,6 +163,30 @@ class CollectionIntegrityTests(unittest.TestCase):
             daily.send_email()
         smtp.assert_not_called()
 
+    def test_login_failure_is_retryable_not_uncertain(self):
+        import json
+        self.archive()
+        daily.sync_trend_history()
+        env = {"NAVER_WORKS_SMTP_USER":"test@example.com", "NAVER_WORKS_SMTP_APP_PASSWORD":"test", "REPORT_RECIPIENTS":"r@example.com", "LENS_PERSISTENCE_STATUS":"success"}
+        with patch.dict(daily.os.environ, env), patch.object(daily,"build_report",return_value=("<p>Report</p>",[])), patch.object(daily.smtplib,"SMTP") as smtp:
+            smtp.return_value.__enter__.return_value.login.side_effect = daily.smtplib.SMTPAuthenticationError(535,b"Rejected")
+            with self.assertRaises(daily.smtplib.SMTPAuthenticationError): daily.send_email()
+        state=json.loads((self.root/"daily_email_status.json").read_text(encoding="utf-8"))[today_kst()]
+        self.assertEqual("pending",state["status"])
+        self.assertEqual("login",state["stage"])
+        self.assertEqual(535,state["smtp_code"])
+
+    def test_connection_lost_during_send_remains_uncertain(self):
+        import json
+        self.archive()
+        daily.sync_trend_history()
+        env = {"NAVER_WORKS_SMTP_USER":"test@example.com", "NAVER_WORKS_SMTP_APP_PASSWORD":"test", "REPORT_RECIPIENTS":"r@example.com", "LENS_PERSISTENCE_STATUS":"success"}
+        with patch.dict(daily.os.environ, env), patch.object(daily,"build_report",return_value=("<p>Report</p>",[])), patch.object(daily.smtplib,"SMTP") as smtp:
+            smtp.return_value.__enter__.return_value.send_message.side_effect = daily.smtplib.SMTPServerDisconnected("Lost")
+            with self.assertRaises(daily.smtplib.SMTPServerDisconnected): daily.send_email()
+        state=json.loads((self.root/"daily_email_status.json").read_text(encoding="utf-8"))[today_kst()]
+        self.assertEqual("uncertain",state["status"])
+
 
 if __name__ == "__main__":
     unittest.main()
