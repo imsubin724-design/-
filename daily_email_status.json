@@ -102,5 +102,14 @@
       "Morecon"
     ],
     "detail": "당일 수집 및 GitHub 저장 확인 후 발송"
+  },
+  "2026-12-28": {
+    "status": "sent",
+    "sent_at": "2026-12-27T22:57:36",
+    "sources": [
+      "Morecon",
+      "Queen Eyes",
+      "Hotel Lovers"
+    ]
   }
 }
