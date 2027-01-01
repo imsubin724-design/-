@@ -132,5 +132,12 @@
       "Morecon"
     ],
     "detail": "당일 수집 및 GitHub 저장 확인 후 발송"
+  },
+  "2027-01-01": {
+    "status": "pending",
+    "missing": [
+      "Morecon"
+    ],
+    "detail": "당일 수집 및 GitHub 저장 확인 후 발송"
   }
 }
